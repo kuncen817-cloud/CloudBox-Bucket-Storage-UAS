@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudBox - Bucket Storage</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="uas-header">
+    <div style="display:flex; align-items:center; gap:12px; width:50%;">
+
+        <img src="http://127.0.0.1:5500/images/logo-unpam.png"
+             alt="Logo UNPAM"
+             style="width:60px; height:60px; object-fit:contain; display:block;">
+
+        <div>
+            <h2>UNIVERSITAS PAMULANG</h2>
+            <p>FAKULTAS ILMU KOMPUTER</p>
+            <p>PROGRAM STUDI SISTEM INFORMASI</p>
+        </div>
+
+    </div>
+
+    <div style="width:50%; border-left:2px solid #ddd; padding-left:20px;">
+        <h1>UAS CLOUD COMPUTING</h1>
+        <p><strong>Nama:</strong> Adam Damiri</p>
+        <p><strong>NIM:</strong> 241011700379</p>
+        <p><strong>Kelas:</strong> 05SIFE004</p>
+        <p><strong>Dosen Pengampu:</strong> Subarkah Abdullah, S.Kom., M.Kom.</p>
+    </div>
+</header>
+
+
+
+
+    <header>
+        <h1>☁ CloudBox</h1>
+        <p>Cloud Storage Management System</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Dashboard Penyimpanan</h2>
+            <p>Kelola dokumen akademik dengan mudah dan aman.</p>
+        </section>
+
+        <section class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Cari nama file...">
+            <button onclick="searchFiles()">Cari</button>
+        </section>
+
+        <section>
+            <h2>Daftar Bucket</h2>
+            <div id="bucketList" class="bucket-grid"></div>
+        </section>
+
+        <section class="upload-section">
+            <h2>Upload File</h2>
+
+            <label for="bucketSelect">Pilih Bucket</label>
+            <select id="bucketSelect">
+                <option value="bucket-akademik">Akademik</option>
+                <option value="bucket-dosen">Dosen</option>
+                <option value="bucket-materi">Materi</option>
+                <option value="bucket-administrasi">Administrasi</option>
+                <option value="bucket-arsip">Arsip</option>
+            </select>
+
+            <label for="folderSelect">Folder</label>
+            <select id="folderSelect">
+                <option value="Data_Mahasiswa">Data Mahasiswa</option>
+                <option value="Data_Nilai">Data Nilai</option>
+                <option value="Kartu_Rencana_Studi">Kartu Rencana Studi</option>
+                <option value="Transkrip_Nilai">Transkrip Nilai</option>
+            </select>
+
+            <input type="file" id="fileInput"
+                accept=".pdf,.docx,.xlsx,.jpg,.jpeg">
+
+            <button onclick="uploadFile()">Unggah File</button>
+            <p id="status"></p>
+        </section>
+
+        <section>
+            <h2>Daftar File</h2>
+            <div id="fileList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CloudBox UAS - Cloud Computing 2026</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
